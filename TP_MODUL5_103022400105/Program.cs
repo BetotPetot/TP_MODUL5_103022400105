@@ -2,13 +2,28 @@
 
 namespace TP_MODUL5_103022400105
 {
-    // D.1 Buatlah sebuah class bernama "HaloGeneric"
+    // Bagian D: HaloGeneric
     public class HaloGeneric
     {
-        // D.2 Tambahkan method "SapaUser" dengan generic parameter <T>
         public void SapaUser<T>(T user)
         {
             Console.WriteLine("Halo user " + user);
+        }
+    }
+
+    // Bagian F: DataGeneric
+    public class DataGeneric<T>
+    {
+        private T data;
+
+        public DataGeneric(T data)
+        {
+            this.data = data;
+        }
+
+        public void PrintData()
+        {
+            Console.WriteLine("Data yang tersimpan adalah: " + data);
         }
     }
 
@@ -16,14 +31,17 @@ namespace TP_MODUL5_103022400105
     {
         static void Main(string[] args)
         {
-            // Instansiasi object dari class HaloGeneric
+            // Panggil Bagian D
             HaloGeneric sapaan = new HaloGeneric();
-
-            // D.3 Panggil method SapaUser dengan input String nama panggilan
-            string namaPanggilan = "Farrel"; 
+            string namaPanggilan = "Farrel";
             sapaan.SapaUser(namaPanggilan);
 
-            // Tambahan opsional agar console tidak langsung menutup saat di-run
+            // Panggil Bagian F
+            string nimPraktikan = "103022400105";
+            DataGeneric<string> dataObj = new DataGeneric<string>(nimPraktikan);
+            dataObj.PrintData();
+
+            // Agar console tidak langsung tertutup
             Console.ReadLine();
         }
     }
